@@ -1,0 +1,111 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample of 60 rows of hmeq.csv, inlined so the script is self-contained */
+5          %let lib = work;
+6          data &lib..credit;
+7          	infile datalines dsd truncover;
+8          	input BAD LOAN MORTDUE VALUE REASON :$7. JOB :$7. YOJ DEROG DELINQ CLAGE NINQ CLNO DEBTINC;
+9          datalines;
+70         ;
+71         run;
+NOTE: DATA WORK.CREDIT
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set WORK.CREDIT has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72
+73         data &lib..New_base;
+74         	set &lib..credit;
+75
+76         						/** -- Traitement des variables Continues : imputation par la median -- **/
+77
+78         	if LOAN = . then LOAN = 16300.00;
+79         	if MORTDUE = .  then MORTDUE = 65019.00;
+80         	if VALUE = . then VALUE = 89235.50;
+81         	if YOJ = . then YOJ = 7.00;
+82         	if CLAGE = . then CLAGE = 173.47;
+83         	if CLNO = . then CLNO = 20.00;
+84         	if DEBTINC = . then DEBTINC = 34.82;
+85
+86         						/** -- Traitement des variables Binaire : imputation par la valeur modale -- **/
+87
+88         	if DEROG = . then DEROG = 0;
+89         	if DELINQ = . then DELINQ = 0;
+90         	if NINQ = . then NINQ = 0;
+91
+92         						/** -- Traitement des variables Categorielle : imputation par la classe Unkown-- **/
+93
+94         	if REASON = " " then REASON = "Unkown";
+95         	if JOB = " " then JOB = "Unkown";
+96
+97         run;
+NOTE: DATA WORK.NEW_BASE
+
+
+NOTE: There were 60 observations read from the data set WORK.CREDIT.
+NOTE: The data set WORK.NEW_BASE has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+98         %LET var_categoric = REASON JOB;
+99         %LET var_numeric = LOAN MORTDUE VALUE YOJ CLAGE CLNO DEBTINC DEROG DELINQ NINQ;
+100        %macro stat_feq(var,base);
+101        PROC FREQ data = &base.
+102        	order=freq ;
+103        	table  &var.;
+104        	RUN ;
+105        %mend;
+106
+107        %stat_feq(&var_categoric.,&lib..New_base);
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+108
+109
+110        		/** -- Statistique des variables numeriques -- **/
+111        %macro stat_des(variable,base);
+112        PROC MEANS data = &base. MEAN STD MIN Q1 MEDIAN Q3 MAX;
+113        	VAR  &variable.;
+114        	RUN ;
+115        %mend;
+116
+117        %stat_des(&var_numeric.,&lib..New_base);
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+118
+119
+120        								 /*********************************/
+121        								/** Analyse du Profil de défaut **/
+122        							   /*********************************/
+123
+124
+125        		/** -- variables categorielles -- **/
+126        %macro Profile_risk_cat(base,target,var);
+127        proc FREQ data = &base. ;
+128        table &target. * &var.  / nocol norow nopercent;
+129        run;
+130        %mend;
+131
+132        %Profile_risk_cat(&lib..New_base,BAD,JOB);
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+133        %Profile_risk_cat(&lib..New_base,BAD,REASON);
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+134        %macro Profile_risk_num(base,target,var);
+135        proc sql;
+136        select &target.,count(&var.) as COUNT_&var., mean(&var.) as MEAN_&var.,std(&var.) as STD_&var.,min(&var.) as MIN_&var.,max(&var.) as MAX_&var.
+137        from &base.
+138        group by &target.
+139        having MEAN_&var.;
+140        quit;
+141        %mend;
+142
+143        %Profile_risk_num(&lib..New_base,BAD,LOAN);
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.

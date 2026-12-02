@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T23:50:31.718027Z",
+  "_captured_run_id": "r_3108ded4020d4e638d10328660dee2b7",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: DATA WORK.CREDIT",
+    "NOTE: PROC GLMSELECT data=WORK.ECHANTILLON_FINAL",
+    "NOTE: PROC GLMSELECT statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

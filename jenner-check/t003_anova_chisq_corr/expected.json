@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-02T23:50:26.685615Z",
+  "_captured_run_id": "r_212fd9538896421288a36a82534e9505",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: DATA WORK.CREDIT",
+    "NOTE: PROC FREQ statement used.",
+    "NOTE: PROC CORR data=WORK.NEW_BASE"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

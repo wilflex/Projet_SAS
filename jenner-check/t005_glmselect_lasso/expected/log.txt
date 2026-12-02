@@ -1,0 +1,177 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Sample of 60 rows of hmeq.csv, inlined so the script is self-contained */
+5          %let lib = work;
+6          data &lib..credit;
+7          	infile datalines dsd truncover;
+8          	input BAD LOAN MORTDUE VALUE REASON :$7. JOB :$7. YOJ DEROG DELINQ CLAGE NINQ CLNO DEBTINC;
+9          datalines;
+70         ;
+71         run;
+NOTE: DATA WORK.CREDIT
+
+NOTE: Processing inline DATALINES (60 lines)
+
+NOTE: The data set WORK.CREDIT has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+72
+73         data &lib..New_base;
+74         	set &lib..credit;
+75
+76         						/** -- Traitement des variables Continues : imputation par la median -- **/
+77
+78         	if LOAN = . then LOAN = 16300.00;
+79         	if MORTDUE = .  then MORTDUE = 65019.00;
+80         	if VALUE = . then VALUE = 89235.50;
+81         	if YOJ = . then YOJ = 7.00;
+82         	if CLAGE = . then CLAGE = 173.47;
+83         	if CLNO = . then CLNO = 20.00;
+84         	if DEBTINC = . then DEBTINC = 34.82;
+85
+86         						/** -- Traitement des variables Binaire : imputation par la valeur modale -- **/
+87
+88         	if DEROG = . then DEROG = 0;
+89         	if DELINQ = . then DELINQ = 0;
+90         	if NINQ = . then NINQ = 0;
+91
+92         						/** -- Traitement des variables Categorielle : imputation par la classe Unkown-- **/
+93
+94         	if REASON = " " then REASON = "Unkown";
+95         	if JOB = " " then JOB = "Unkown";
+96
+97         run;
+NOTE: DATA WORK.NEW_BASE
+
+
+NOTE: There were 60 observations read from the data set WORK.CREDIT.
+NOTE: The data set WORK.NEW_BASE has 60 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+98         data &lib..echantillon_analyse;
+99         	set &lib..New_base ;
+100        	LVT = MORTDUE / VALUE;
+101        RUN;
+NOTE: DATA WORK.ECHANTILLON_ANALYSE
+
+
+NOTE: There were 60 observations read from the data set WORK.NEW_BASE.
+NOTE: The data set WORK.ECHANTILLON_ANALYSE has 60 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+102        data &lib..echantillon_final;
+103        	set &lib..echantillon_analyse;
+104
+105        	/* Construction des classe pour la variable DEBTINC */
+106        	if 5.07 <= DEBTINC < 34.82 and 34.82 < DEBTINC < 41.33 then DEBTINC_class = "grp1 " ;
+107        	else if DEBTINC = 34.82 then DEBTINC_class = "grp2" ;
+108        	else if 41.33 <= DEBTINC <= 203.31 then DEBTINC_class = "grp3" ;
+109        	else DEBTINC_class = "grp4";
+110
+111        	/* Construction des classe pour la variable DEROG */
+112        	if DEROG = 0 and 34.82 < DEROG < 41.33 then DEROG_class = "grp1 " ;
+113        	else if DEROG = 1 then DEROG_class = "grp2" ;
+114        	else if 2 <= DEROG <= 10 then DEROG_class = "grp3" ;
+115        	else DEROG_class = "grp4" ;
+116
+117        	/* Construction des classe pour la variable DELINQ */
+118        	if DELINQ =0 then DELINQ_class = "grp1" ;
+119        	else if DELINQ = 1  then DELINQ_class = "grp2" ;
+120        	else if  2 <= DELINQ <= 15 then DELINQ_class = "grp3";
+121        	else DELINQ_class = "grp4";
+122
+123        	/* Construction des classe pour la variable NINQ */
+124        	if 0<= NINQ <= 1 then NINQ_class = "grp1" ;
+125        	else if 2 <= NINQ <= 3 then NINQ_class = "grp2" ;
+126        	else if  4 <= NINQ <= 17 then NINQ_class = "grp3" ;
+127        	else NINQ_class = "grp4";
+128
+129        	/* Construction des classe pour la variable VALUE  */
+130        	if 8000 <= VALUE <= 46045 and 89235.5 <= VALUE <= 96637 then VALUE_class = "grp1" ;
+131        	else if 46053 <= VALUE <= 89231 and 119019 <= VALUE <= 855909 then VALUE_class = "grp2" ;
+132        	else if 96642 <= VALUE <= 119000 then VALUE_class = "grp3";
+133        	else VALUE_class = "grp4";
+134
+135        	/* Construction des classe pour la variable CLNO  */
+136        	if 15 <= CLNO <= 16 and 24 <= CLNO <= 26 then CLNO_class = "grp1" ;
+137        	else if 9 <= CLNO <= 14 and 17 <= CLNO <= 23 and 27 <= CLNO <= 71 then CLNO_class = "grp2" ;
+138        	else if 0 <= CLNO <= 8 then CLNO_class = "grp3";
+139        	else CLNO_class = "grp4";
+140
+141        	/* Construction des classe pour la variable LOAN */
+142        	if 1100 <= LOAN <= 7000 then LOAN_class = "grp1";
+143        	else if 7100 <= LOAN <= 11000 and  14900 <= LOAN <= 16300 and  32800 <= LOAN <= 89900 then LOAN_class = "grp2";
+144        	else if 11100 <= LOAN <= 14800 and 18400 <= LOAN <= 20700 and 23400 <= LOAN <= 28200 then LOAN_class = "grp3" ;
+145        	else if 16400 <= LOAN <= 18300 and 20800 <= LOAN <= 23300 and 26300 <= LOAN <= 32700 then LOAN_class = "grp4";
+146        	else LOAN_class = "grp5";
+147
+148        	/* Construction des classe pour la variable YOJ */
+149        	if 6.5 <= YOJ <= 7 and 22 <= YOJ <= 41  then YOJ_class = "grp1";
+150        	else if 5 <= YOJ <= 6 and 7.2 <= YOJ <= 8 and 8.3 <= YOJ <= 9.9 and 16 <= YOJ <= 21 then YOJ_class = "grp2";
+151        	else if 0 <= YOJ <= 1.9 and 10 <= YOJ <= 15 then YOJ_class ="grp3";
+152        	else if 2 <= YOJ <= 4.6 then YOJ_class ="grp4";
+153        	else YOJ_class ="grp5";
+154
+155        	/* Construction des classe pour la variable CLAGE */
+156        	if 0 <= CLAGE <= 81.22 then CLAGE_class = "grp1";
+157        	else if 81.23 <= CLAGE <= 156.67 then CLAGE_class = "grp2";
+158        	else if 156.68 <= CLAGE <= 184.55 then CLAGE_class = "grp3";
+159        	else if 184.56 <= CLAGE <= 256.63 then CLAGE_class = "grp4";
+160        	else if 256.64 <= CLAGE <= 1168.23 then CLAGE_class = "grp5";
+161        	else CLAGE_class = "grp6";
+162
+163        	/* Construction des classe pour la variable JOB */
+164        	if JOB in ("Mgr","Other") then JOB_class = "MGR - OTHER" ;
+165        	else if JOB in ("Sales","Self") then JOB_class = "SALES - SELF" ;
+166        	else if JOB in ("Unkown") then JOB_class = "Unkown" ;
+167        	else JOB_class = "OFFICE - PROFEXE" ;
+168
+169        	/* Construction des classe pour la variable REASON */
+170        	if REASON in ("HOMELMP") then REASON_class = "HOMELMP" ;
+171        	else REASON_class = "DebtCon - Unkown" ;
+172
+173        	/* Construction des classe pour la variable LVT */
+174        	if 0.57 <= LVT <= 0.63 and 0.76 <= LVT <= 0.78 and 0.85 <= LVT <= 0.93 then LVT_class = "grp1" ;
+175        	else if 0.64 <= LVT < 0.67 and 0.81 <= LVT <= 0.85 then LVT_class = "grp2";
+176        	else if 0.68 <= LVT < 0.7 and 0.73 < LVT <= 0.76 and 0.79 <= LVT <= 0.81 then LVT_class = "grp3";
+177        	else if  0.02 <= LVT <= 0.56 and  0.71 <= LVT <= 0.73 and  0.94 <= LVT <= 7.38 then LVT_class = "grp4" ;
+178        	else LVT_class = "grp5";
+179
+180        	selected = 1;
+181        run ;
+NOTE: DATA WORK.ECHANTILLON_FINAL
+
+
+NOTE: There were 60 observations read from the data set WORK.ECHANTILLON_ANALYSE.
+NOTE: The data set WORK.ECHANTILLON_FINAL has 60 observations and 27 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+182        %let varmod = DEBTINC_class DEROG_class DELINQ_class LOAN_class
+183        VALUE_class YOJ_class LVT_class CLNO_class JOB_class REASON;
+184
+185        /** selection des varaible par la methode LASSO **/
+186
+187        PROC GLMSELECT DATA = &lib..echantillon_final
+188        	PLOTS = ALL
+189        	SEED = 42;
+190        	PARTITION ROLE = SELECTED (TRAIN='1' TEST='0');
+191        	CLASS &varmod ;
+192        	MODEL BAD = &varmod  /
+193        		SELECTION = LAR (CHOOSE = CV STOP=NONE)
+194        		CVMETHOD= RANDOM(10);
+195        RUN;
+NOTE: PROC GLMSELECT data=WORK.ECHANTILLON_FINAL
+
+NOTE: ODS plot written: ./ods_output/glmselect_criterionpanel.svg
+NOTE: ODS plot written: ./ods_output/glmselect_coefficients.svg
+NOTE: ODS plot written: ./ods_output/glmselect_ase.svg
+NOTE: PROC GLMSELECT statement used.
+196
+197
+198        /** Base final traiter sous python **/
