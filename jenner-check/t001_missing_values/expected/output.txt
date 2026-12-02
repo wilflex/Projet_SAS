@@ -1,0 +1,44 @@
+                                                   The Jenner System             23:50 Wednesday, December 2, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                                BAD    Frequency     Percent     Frequency      Percent
+                                --------------------------------------------------------
+                                  0          44       73.33            44        73.33
+                                  1          16       26.67            60       100.00
+                                                   The Jenner System             23:50 Wednesday, December 2, 2026     2
+
+                                                  The MEANS Procedure
+
+                                                Variable    N Miss     N
+                                                ------------------------
+                                                BAD              0    60
+                                                LOAN             0    60
+                                                MORTDUE          6    54
+                                                VALUE            1    59
+                                                YOJ              3    57
+                                                DEROG            4    56
+                                                DELINQ           2    58
+                                                CLAGE            1    59
+                                                NINQ             4    56
+                                                CLNO             1    59
+                                                DEBTINC         15    45
+                                                ------------------------
+
+                                                   The Jenner System             23:50 Wednesday, December 2, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                JOB_missing    Frequency
+                                                ------------------------
+                                                Availab              57
+                                                Missing               3
+                                                   The Jenner System             23:50 Wednesday, December 2, 2026     4
+
+                                                   The FREQ Procedure
+
+                                              REASON_missing    Frequency
+                                              ---------------------------
+                                              Availab                 57
+                                              Missing                  3

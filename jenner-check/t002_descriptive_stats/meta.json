@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_descriptive_stats",
+  "source_file": "_script_top.sas",
+  "source_blob_sha": "343b6cc6fa80d1c483b4496e4c998fd21a628b74",
+  "source_commit": "c324ddafdde3369e75567389132a8bba1f1c2149",
+  "notes": "New_base imputation plus the stat_feq, stat_des, Profile_risk_cat and Profile_risk_num macros, on 60 rows of hmeq.csv inlined as datalines."
+}

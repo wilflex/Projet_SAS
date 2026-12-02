@@ -1,0 +1,266 @@
+                                                   The Jenner System             23:50 Wednesday, December 2, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.TRAINING   
+                                      Response Variable          BAD             
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        48
+                                         Number of Observations Used        48
+
+                                                    Response Profile            
+                                             Probability modeled is BAD='1'     
+
+                                        Ordered Value  BAD       Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  0                      33
+                                                    2  1                      15
+
+                                                Class Level Information                      
+
+                                                                  Design Variables
+                           Class          Value                                              
+                           -------------  -----------  --------  --------  --------  --------
+                           DEBTINC_class  grp2                1         0         0          
+                                          grp3                0         1         0          
+                                          grp4                0         0         1          
+                           DEROG_class    grp2                1         0         0          
+                                          grp3                0         1         0          
+                                          grp4                0         0         1          
+                           DELINQ_class   grp1                1         0         0          
+                                          grp2                0         1         0          
+                                          grp3                0         0         1          
+                           LOAN_class     grp1                1         0                    
+                                          grp5                0         1                    
+                           VALUE_class    grp3                1         0                    
+                                          grp4                0         1                    
+                           YOJ_class      grp4                1         0                    
+                                          grp5                0         1                    
+                           LVT_class      grp5                1                              
+                           CLNO_class     grp3                1         0                    
+                                          grp4                0         1                    
+                           JOB_class      MGR - OTHER         1         0         0         0
+                                          OFFICE - PR         0         1         0         0
+                                          SALES - SEL         0         0         1         0
+                                          Unkown              0         0         0         1
+                           REASON         DebtCon             1         0         0          
+                                          HomeImp             0         1         0          
+                                          Unkown              0         0         1          
+
+                                               Step 0. Intercept entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                   -2 Log L = 59.624
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               30.1625        15      0.0113
+
+                                         Step 1. Effect DEBTINC_class entered:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                61.624                    49.637
+                                  SC                 63.495                    55.251
+                                  -2 Log L           59.624                    43.637
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     15.9869         2      0.0003
+                                   Score                16.0831         2      0.0003
+                                   Wald                 13.0882         2      0.0014
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               22.0894        13      0.0540
+
+                                          Step 2. Effect DELINQ_class entered:
+
+                                                Model Convergence Status             
+
+                                   Quasi-complete separation of data points detected.
+
+WARNING: The maximum likelihood estimate may not exist.                                                                                                                              
+WARNING: The LOGISTIC procedure continues in spite of the above warning. Results shown are based on the last maximum likelihood iteration. Validity of the model fit is questionable.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                61.624                    46.049
+                                  SC                 63.495                    55.405
+                                  -2 Log L           59.624                    36.049
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     23.5756         4      <.0001
+                                   Score                21.2442         4      0.0003
+                                   Wald                 12.9287         4      0.0116
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               14.8519        11      0.1894
+
+                                        Step 3. Effect DELINQ_class is removed:
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                61.624                    49.637
+                                  SC                 63.495                    55.251
+                                  -2 Log L           59.624                    43.637
+
+                                  R-Square    0.2833  Max-rescaled R-Square    0.3983
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     15.9869         2      0.0003
+                                   Score                16.0831         2      0.0003
+                                   Wald                 13.0882         2      0.0014
+
+                                                Residual Chi-Square Test    
+
+                                            Chi-Square        DF  Pr > ChiSq
+                                            ----------  --------  ----------
+                                               22.0894        13      0.0540
+
+      NOTE: Model building terminates because the last effect entered is removed by the Wald statistic criterion.
+
+                                             Summary of Stepwise Selection                                      
+
+                           Effect
+           Step  Entered        Removed             DF  Number In  Score Chi-Square  Wald Chi-Square  Pr > ChiSq
+       --------  -------------  ------------  --------  ---------  ----------------  ---------------  ----------
+              1  DEBTINC_class                       2          1           16.0831                       0.0003
+              2  DELINQ_class                        2          2            7.7014                       0.0213
+              3                 DELINQ_class         2          1                             5.4755      0.0647
+
+                                                   Variables Selected
+
+                                                   Variable     
+                                                   -------------
+                                                   DEBTINC_class
+
+                                               Type 3 Analysis of Effects             
+
+                                  Effect               DF  Wald Chi-Square  Pr > ChiSq
+                                  -------------  --------  ---------------  ----------
+                                  DEBTINC_class         2          13.0882      0.0014
+
+                                        Analysis of Maximum Likelihood Estimates                        
+
+                Parameter                      DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                -------------  --------  --------  --------  --------------  ---------------  ----------
+                Intercept                       1   -1.9459          0.5345          13.2530      0.0003
+                DEBTINC_class  grp2             1    2.8622          0.7973          12.8866      0.0003
+                DEBTINC_class  grp3             1    1.9459          1.5119           1.6566      0.1981
+                DEBTINC_class  grp4             0         0               .                .           .
+
+                                                  Odds Ratio Estimates                         
+
+                                                                     95% Wald Confidence Limits
+                         Effect                      Point Estimate                            
+                         --------------------------  --------------  ------------  ------------
+                         DEBTINC_class grp2 vs grp4          17.500         3.667        83.506
+                         DEBTINC_class grp3 vs grp4           7.000         0.362       135.517
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      64.2  Somers' D     0.594
+                             Percent Discordant       4.8  Gamma         0.860
+                             Percent Tied            30.9  Tau-a         0.261
+                             Pairs                    495  c             0.797
+
+                                       Partition for the Hosmer and Lemeshow Test        
+
+                                                        BAD = 1             BAD = 0
+                                  Group     Total  Observed  Expected  Observed  Expected
+                               --------  --------  --------  --------  --------  --------
+                                      1        32         4      4.00        28     28.00
+                                      2         2         1      1.00         1      1.00
+                                      3        14        10     10.00         4      4.00
+
+                                        Hosmer and Lemeshow Goodness-of-Fit Test
+
+                                        Chi-Square        DF  Pr > ChiSq
+                                        ----------  --------  ----------
+                                            0.0000         1      1.0000
+
+                                Classification Table
+
+ Prob              Correct                Incorrect                  Percentages
+Level     Event   Non-Event    Event    Non-Event    Correct  Sensitivity  Specificity   Pos Pred   Neg Pred
+-----     -----   ---------    -----    ---------    -------  -----------  -----------  ---------  ---------
+0.080        15           0       33            0       31.3        100.0          0.0       31.3          .
+0.100        11           0       33            4       22.9         73.3          0.0       25.0        0.0
+0.120        10           0       33            5       20.8         66.7          0.0       23.3        0.0
+0.140        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.160        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.180        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.200        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.220        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.240        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.260        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.280        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.300        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.320        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.340        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.360        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.380        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.400        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.420        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.440        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.460        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.480        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.500        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.520        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.540        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.560        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.580        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.600        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.620        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.640        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.660        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.680        10          28        5            5       79.2         66.7         84.8       66.7       84.8
+0.700         0          28        5           15       58.3          0.0         84.8        0.0       65.1
+0.720         0          28        5           15       58.3          0.0         84.8        0.0       65.1
+0.740         0          28        5           15       58.3          0.0         84.8        0.0       65.1
+0.760         0          28        5           15       58.3          0.0         84.8        0.0       65.1
+0.780         0          32        1           15       66.7          0.0         97.0        0.0       68.1
+0.800         0          32        1           15       66.7          0.0         97.0        0.0       68.1
+0.820         0          32        1           15       66.7          0.0         97.0        0.0       68.1
+0.840         0          32        1           15       66.7          0.0         97.0        0.0       68.1
+0.860         0          32        1           15       66.7          0.0         97.0        0.0       68.1
+0.880         0          32        1           15       66.7          0.0         97.0        0.0       68.1
+0.900         0          33        0           15       68.8          0.0        100.0          .       68.8
+
